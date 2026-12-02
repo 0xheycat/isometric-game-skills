@@ -58,12 +58,12 @@ Ejercita directamente seis habilidades: `isometric-grid-math`, `canvas2d-isometr
 
 ## 🗺️ Cómo encaja todo
 
-Estos no son 20 consejos sueltos — se encadenan en un pipeline que lleva a un agente desde una carpeta vacía hasta una **escena isométrica jugable**. Pruebas, no teoría.
+Estos no son 21 consejos sueltos — se encadenan en un pipeline que lleva a un agente desde una carpeta vacía hasta una **escena isométrica jugable**. Pruebas, no teoría.
 
 ![Pipeline: all 20 skills from setup to playable scene](assets/pipeline.svg)
 
 - 🎯 **[GOAL.md](GOAL.md)** — la Definición de Hecho (Definition of Done) medible. Cuando cada casilla está marcada, el objetivo se ha *logrado*.
-- 🏗️ **[docs/build-a-game.md](docs/build-a-game.md)** — la guía final que ejecuta las **20 habilidades** en orden, con una prueba de aceptación por fase.
+- 🏗️ **[docs/build-a-game.md](docs/build-a-game.md)** — la guía final que ejecuta las **20 habilidades principales del pipeline** en orden, con una prueba de aceptación por fase.
 - ✅ **[`scripts/validate_skills.py`](scripts/validate_skills.py)** — verificación forzada por CI de que cada `SKILL.md` esté bien formado (la insignia `skills valid` de arriba). Índice legible por máquina: [`skills.json`](skills.json).
 - 🧮 **[`engine/iso.js`](engine/iso.js)** — las matemáticas iso canónicas 2:1 (grid↔pantalla, selección, orden de profundidad) con **pruebas unitarias aprobadas** ([`engine/iso.test.mjs`](engine/iso.test.mjs), ejecutadas en CI). Las matemáticas están *probadas*, no afirmadas.
 - 🗂️ **[`examples/sample-map.json`](examples/sample-map.json)** — un mapa creado a mano en el formato `tilemap-data-format`. Renderízalo sin interfaz con [`examples/render-map.mjs`](examples/render-map.mjs) → [`sample-map.svg`](examples/sample-map.svg) (dibujado por el motor probado, sin navegador).
