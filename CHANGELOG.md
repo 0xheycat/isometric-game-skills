@@ -4,6 +4,18 @@ All notable changes to this project are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/) and the
 [Keep a Changelog](https://keepachangelog.com/) format.
 
+## [Unreleased]
+
+### Added
+- **Godot 4 engine reference pack** (`godot4-isometric-tilemap`, skill #21) covering `TileMapLayer`, Diamond Down 2:1 setup, and `y_sort_origin` depth sorting.
+- **Live GitHub Pages demo** (`demo/` + `.nojekyll`) playable directly in the browser.
+- **Spanish README** (`README.es-ES.md`).
+
+### Changed
+- Registered `godot4-isometric-tilemap` in the `using-isometric-skills` routing table.
+- Tightened `scripts/validate_skills.py` to enforce trigger-first descriptions, core anatomy sections (`Overview`, `Process`, `Verification`), and router table coverage.
+- Clarified 21 total skills vs. 20 core pipeline skills across `README.md`, `README.es-ES.md`, `docs/build-a-game.md`, and `assets/pipeline.svg`.
+
 ## [1.0.0] — 2026-06-11
 
 First public release. 🎉 A complete, agent-ready toolkit for building isometric games.
@@ -34,4 +46,5 @@ First public release. 🎉 A complete, agent-ready toolkit for building isometri
   social preview, FUNDING config, issue/PR templates, code of conduct,
   contributing guide, and MIT license.
 
+[Unreleased]: https://github.com/0xheycat/isometric-game-skills/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/0xheycat/isometric-game-skills/releases/tag/v1.0.0

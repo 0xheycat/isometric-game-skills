@@ -42,6 +42,7 @@ This is the meta-skill. Isometric games fail when you jump straight into code or
 | Drawing the world on canvas | `canvas2d-isometric-renderer` |
 | Things drawn in wrong order | `depth-sorting-occlusion` |
 | Map file format | `tilemap-data-format` |
+| Godot 4 TileMapLayer + Y-sort | `godot4-isometric-tilemap` |
 | Moving units around obstacles | `isometric-pathfinding` |
 | Pan / zoom camera | `camera-pan-zoom-controls` |
 | Click-to-select a tile | `tile-picking-interaction` |
