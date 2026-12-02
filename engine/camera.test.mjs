@@ -42,11 +42,23 @@ test("panCamera clamps within map bounds", () => {
 	assert.equal(panned.y, -50);
 });
 
-test("getCanvasTransform snaps translation to whole pixels", () => {
+test("getCanvasTransform snaps translation to whole pixels and avoids -0", () => {
 	const cam = createCamera({ x: 10.37, y: -4.82, zoom: 1.5 });
 	const t = getCanvasTransform(cam);
 	assert.equal(Number.isInteger(t.e), true);
 	assert.equal(Number.isInteger(t.f), true);
 	assert.equal(t.a, 1.5);
 	assert.equal(t.d, 1.5);
+
+	const origin = getCanvasTransform(createCamera({ x: 0, y: 0, zoom: 1 }));
+	assert.equal(Object.is(origin.e, 0), true);
+	assert.equal(Object.is(origin.f, 0), true);
+});
+
+test("createCamera guards against non-positive minZoom", () => {
+	const cam = createCamera({ zoom: 0, minZoom: 0, maxZoom: 2 });
+	assert.ok(cam.zoom > 0);
+	const w = screenToWorld(cam, 100, 100);
+	assert.equal(Number.isFinite(w.x), true);
+	assert.equal(Number.isFinite(w.y), true);
 });
