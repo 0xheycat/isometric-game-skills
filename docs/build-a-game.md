@@ -1,4 +1,4 @@
-# 🏗️ Capstone: Build a Playable Isometric Scene (all 20 skills)
+# 🏗️ Capstone: Build a Playable Isometric Scene (20 core skills)
 
 This is the **end-to-end proof**. Follow it and an agent goes from an empty folder
 to a live, interactive isometric scene — using every skill in the repo, in order.
