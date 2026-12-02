@@ -2,6 +2,8 @@
 // Mirrors skills/camera-pan-zoom-controls/SKILL.md: zoom-to-cursor, bounds
 // clamping, inverse screen<->world transforms, and pixel-snapped canvas matrix.
 
+const MIN_SAFE_ZOOM = 1e-6;
+
 /**
  * Create a camera state object.
  * Camera (x, y) is the world-space origin aligned to screen (0, 0).
@@ -14,12 +16,16 @@ export function createCamera({
 	maxZoom = 3,
 	bounds = null,
 } = {}) {
-	return clampCamera({ x, y, zoom, minZoom, maxZoom, bounds });
+	const safeMin = Math.max(MIN_SAFE_ZOOM, minZoom);
+	const safeMax = Math.max(safeMin, maxZoom);
+	return clampCamera({ x, y, zoom, minZoom: safeMin, maxZoom: safeMax, bounds });
 }
 
 /** Clamp camera zoom and world offset inside configured bounds. */
 export function clampCamera(cam, bounds = cam.bounds) {
-	const zoom = Math.min(cam.maxZoom, Math.max(cam.minZoom, cam.zoom));
+	const safeMin = Math.max(MIN_SAFE_ZOOM, cam.minZoom ?? MIN_SAFE_ZOOM);
+	const safeMax = Math.max(safeMin, cam.maxZoom ?? safeMin);
+	const zoom = Math.min(safeMax, Math.max(safeMin, cam.zoom));
 	let { x, y } = cam;
 	if (bounds) {
 		if (bounds.minX !== undefined) x = Math.max(bounds.minX, x);
@@ -27,7 +33,7 @@ export function clampCamera(cam, bounds = cam.bounds) {
 		if (bounds.minY !== undefined) y = Math.max(bounds.minY, y);
 		if (bounds.maxY !== undefined) y = Math.min(bounds.maxY, y);
 	}
-	return { ...cam, x, y, zoom, bounds };
+	return { ...cam, x, y, zoom, minZoom: safeMin, maxZoom: safeMax, bounds };
 }
 
 /** Convert world coordinates to screen pixels. */
@@ -79,7 +85,7 @@ export function getCanvasTransform(cam) {
 		b: 0,
 		c: 0,
 		d: cam.zoom,
-		e: Math.round(-cam.x * cam.zoom),
-		f: Math.round(-cam.y * cam.zoom),
+		e: Math.round(-cam.x * cam.zoom) || 0,
+		f: Math.round(-cam.y * cam.zoom) || 0,
 	};
 }
