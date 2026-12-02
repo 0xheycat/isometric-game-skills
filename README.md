@@ -58,12 +58,12 @@ It directly exercises six skills: `isometric-grid-math`, `canvas2d-isometric-ren
 
 ## 🗺️ How it all fits together
 
-These aren't 20 loose tips — they chain into one pipeline that takes an agent from an empty folder to a **playable isometric scene**. Proof, not theory.
+These aren't 21 loose tips — they chain into one pipeline that takes an agent from an empty folder to a **playable isometric scene**. Proof, not theory.
 
-![Pipeline: all 20 skills from setup to playable scene](assets/pipeline.svg)
+![Pipeline: 20 core skills from setup to playable scene](assets/pipeline.svg)
 
 - 🎯 **[GOAL.md](GOAL.md)** — the measurable Definition of Done. When every box is checked, the goal is *achieved*.
-- 🏗️ **[docs/build-a-game.md](docs/build-a-game.md)** — the capstone walkthrough that runs **all 20 skills** in order, with an acceptance test per phase.
+- 🏗️ **[docs/build-a-game.md](docs/build-a-game.md)** — the capstone walkthrough that runs the **20 core pipeline skills** in order, with an acceptance test per phase.
 - ✅ **[`scripts/validate_skills.py`](scripts/validate_skills.py)** — CI-enforced check that every `SKILL.md` is well-formed (the `skills valid` badge above). Machine-readable index: [`skills.json`](skills.json).
 - 🧮 **[`engine/iso.js`](engine/iso.js)** — the canonical 2:1 iso math (grid↔screen, picking, depth sort) with **passing unit tests** ([`engine/iso.test.mjs`](engine/iso.test.mjs), run in CI). The math is *tested*, not asserted.
 - 🗂️ **[`examples/sample-map.json`](examples/sample-map.json)** — a hand-authored map in the `tilemap-data-format`. Render it headless with [`examples/render-map.mjs`](examples/render-map.mjs) → [`sample-map.svg`](examples/sample-map.svg) (drawn by the tested engine, no browser).
