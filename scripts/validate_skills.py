@@ -55,13 +55,30 @@ for slug in sorted(os.listdir(SKILLS)):
         dtext = " ".join(cont).strip()
     if not dtext:
         errors.append(f"{slug}: frontmatter missing 'description'")
+    elif "use when" not in dtext.lower() and "use this skill" not in dtext.lower():
+        errors.append(f"{slug}: description must be trigger-first ('Use when...' or 'Use this skill...')")
 
     if not re.search(r"^# ", text, re.M):
         errors.append(f"{slug}: no H1 title in body")
+    if "## Overview" not in text and "## What this skill does" not in text:
+        errors.append(f"{slug}: missing '## Overview' section")
+    if "## Process" not in text and "## How to use this skill" not in text:
+        errors.append(f"{slug}: missing '## Process' section")
     if "Verification" not in text and "verify" not in text.lower():
         errors.append(f"{slug}: no Verification / verify section (skills must be checkable)")
 
     manifest.append({"name": slug, "path": rel, "description": dtext})
+
+# Verify every skill is registered in the router table
+router_path = os.path.join(SKILLS, "using-isometric-skills", "SKILL.md")
+if os.path.exists(router_path):
+    router_text = open(router_path, encoding="utf-8").read()
+    for item in manifest:
+        slug = item["name"]
+        if slug == "using-isometric-skills":
+            continue
+        if f"`{slug}`" not in router_text:
+            errors.append(f"{slug}: missing from skills/using-isometric-skills/SKILL.md routing table")
 
 # (re)write machine-readable manifest
 manifest_path = os.path.join(ROOT, "skills.json")
