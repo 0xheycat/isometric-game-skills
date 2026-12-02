@@ -60,7 +60,7 @@ Ejercita directamente seis habilidades: `isometric-grid-math`, `canvas2d-isometr
 
 Estos no son 21 consejos sueltos — se encadenan en un pipeline que lleva a un agente desde una carpeta vacía hasta una **escena isométrica jugable**. Pruebas, no teoría.
 
-![Pipeline: all 20 skills from setup to playable scene](assets/pipeline.svg)
+![Pipeline: 20 habilidades principales desde la configuración hasta una escena jugable](assets/pipeline.svg)
 
 - 🎯 **[GOAL.md](GOAL.md)** — la Definición de Hecho (Definition of Done) medible. Cuando cada casilla está marcada, el objetivo se ha *logrado*.
 - 🏗️ **[docs/build-a-game.md](docs/build-a-game.md)** — la guía final que ejecuta las **20 habilidades principales del pipeline** en orden, con una prueba de aceptación por fase.
