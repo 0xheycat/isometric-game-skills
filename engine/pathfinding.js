@@ -41,6 +41,15 @@ export function findPath(grid, start, goal, options = {}) {
 	const rows = grid.length;
 	if (rows === 0) return null;
 	const cols = grid[0].length;
+	if (
+		!Number.isInteger(start?.col) ||
+		!Number.isInteger(start?.row) ||
+		!Number.isInteger(goal?.col) ||
+		!Number.isInteger(goal?.row)
+	) {
+		return null;
+	}
+
 	const {
 		allowDiagonal = true,
 		maxNodes = 2000,
@@ -145,11 +154,13 @@ export function simplifyPath(path) {
 		const prev = out[out.length - 1];
 		const curr = path[i];
 		const next = path[i + 1];
-		const d1c = Math.sign(curr.col - prev.col);
-		const d1r = Math.sign(curr.row - prev.row);
-		const d2c = Math.sign(next.col - curr.col);
-		const d2r = Math.sign(next.row - curr.row);
-		if (d1c !== d2c || d1r !== d2r) {
+		const v1c = curr.col - prev.col;
+		const v1r = curr.row - prev.row;
+		const v2c = next.col - curr.col;
+		const v2r = next.row - curr.row;
+		const cross = v1c * v2r - v1r * v2c;
+		const dot = v1c * v2c + v1r * v2r;
+		if (cross !== 0 || dot <= 0) {
 			out.push(curr);
 		}
 	}
