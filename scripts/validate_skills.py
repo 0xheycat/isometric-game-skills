@@ -21,7 +21,8 @@ for slug in sorted(os.listdir(SKILLS)):
     if not os.path.exists(path):
         errors.append(f"{slug}: missing SKILL.md")
         continue
-    text = open(path, encoding="utf-8").read()
+    with open(path, encoding="utf-8") as f:
+        text = f.read().replace("\r\n", "\n")
 
     m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     if not m:
@@ -72,7 +73,8 @@ for slug in sorted(os.listdir(SKILLS)):
 # Verify every skill is registered in the router table
 router_path = os.path.join(SKILLS, "using-isometric-skills", "SKILL.md")
 if os.path.exists(router_path):
-    router_text = open(router_path, encoding="utf-8").read()
+    with open(router_path, encoding="utf-8") as f:
+        router_text = f.read()
     for item in manifest:
         slug = item["name"]
         if slug == "using-isometric-skills":
@@ -82,9 +84,9 @@ if os.path.exists(router_path):
 
 # (re)write machine-readable manifest
 manifest_path = os.path.join(ROOT, "skills.json")
-json.dump({"count": len(manifest), "skills": manifest},
-          open(manifest_path, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
-open(manifest_path, "a").write("\n")
+with open(manifest_path, "w", encoding="utf-8") as f:
+    json.dump({"count": len(manifest), "skills": manifest}, f, indent=2, ensure_ascii=False)
+    f.write("\n")
 
 print(f"Checked {len(manifest)} skills · {len(errors)} error(s)")
 for e in errors:
