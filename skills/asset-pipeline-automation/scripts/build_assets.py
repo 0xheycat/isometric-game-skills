@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """One-command isometric asset pipeline: clean -> pack -> validate.
 
-Idempotent and CI-ready: fails loudly (exit code 1) if any sprite referenced by
-a tilemap JSON is missing from the packed atlas or lacks valid anchors.
+Idempotent and CI-ready: prunes stale cleaned PNGs removed from raw/, then fails
+loudly (exit code 1) if any sprite referenced by a tilemap JSON is missing from
+the packed atlas or lacks valid integer anchors.
 
 Requires Pillow (`pip install pillow`).
 Usage:
@@ -24,6 +25,19 @@ def _load_sibling_module(module_name: str, script_path: Path):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+def _prune_stale_pngs(raw_dir: Path, cleaned_dir: Path) -> int:
+    """Remove PNGs in cleaned_dir that no longer exist in raw_dir for true idempotency."""
+    if not cleaned_dir.is_dir():
+        return 0
+    raw_names = {p.name for p in raw_dir.iterdir() if p.is_file() and p.suffix.lower() == ".png"}
+    removed = 0
+    for p in cleaned_dir.iterdir():
+        if p.is_file() and p.suffix.lower() == ".png" and p.name not in raw_names:
+            p.unlink()
+            removed += 1
+    return removed
 
 
 def validate_atlas_against_map(atlas_json_path: Path, map_json_path: Path) -> list[str]:
@@ -85,6 +99,7 @@ def main(argv: list[str] | None = None) -> int:
         skills_root / "spritesheet-atlas-packing" / "scripts" / "pack_atlas.py",
     )
 
+    pruned = _prune_stale_pngs(raw_dir, cleaned_dir)
     cleaned_files = cleanup_mod.process_path(
         raw_dir,
         cleaned_dir,
@@ -98,7 +113,8 @@ def main(argv: list[str] | None = None) -> int:
         max_size=args.max_size,
         anchors_path=Path(args.anchors) if args.anchors else None,
     )
-    print(f"[1/3] Cleaned {len(cleaned_files)} sprite(s) -> {cleaned_dir}")
+    prune_note = f" (pruned {pruned} stale)" if pruned else ""
+    print(f"[1/3] Cleaned {len(cleaned_files)} sprite(s){prune_note} -> {cleaned_dir}")
     print(f"[2/3] Packed atlas -> {png_path} + {json_path}")
 
     if args.map:
