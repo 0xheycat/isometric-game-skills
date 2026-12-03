@@ -30,6 +30,13 @@ Drawing 200 separate images means 200 texture binds and slow load. An atlas pack
 { "tree_oak": { "x": 0, "y": 0, "w": 128, "h": 160, "anchorX": 64, "anchorY": 150 } }
 ```
 
+Run the bundled deterministic power-of-two packer (with 2px padding + 1px edge extrusion):
+
+```bash
+python3 skills/spritesheet-atlas-packing/scripts/pack_atlas.py \
+  --input cleaned/ --out-dir dist/ --padding 2
+```
+
 ## Rationalizations (Stop Lying to Yourself)
 
 | Excuse | Reality |
