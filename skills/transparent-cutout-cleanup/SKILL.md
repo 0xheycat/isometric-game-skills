@@ -26,7 +26,12 @@ AI-generated sprites come on a background. Naive removal leaves a colored halo o
 6. Save as PNG with straight alpha; verify on both light and dark backgrounds.
 7. Batch the cleaned sprites for the atlas packer.
 
-Pair this with the ComfyUI rembg node in `seamless-isometric-terrain/scripts`.
+Pair this with the ComfyUI rembg node in `seamless-isometric-terrain/scripts`, or run the bundled Pillow script directly:
+
+```bash
+python3 skills/transparent-cutout-cleanup/scripts/cleanup_alpha.py \
+  --input raw/ --output cleaned/ --erode 1 --preview preview.png
+```
 
 ## Rationalizations (Stop Lying to Yourself)
 
