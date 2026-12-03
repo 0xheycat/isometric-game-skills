@@ -6,14 +6,25 @@ All notable changes to this project are documented here. This project adheres to
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-03
+
 ### Added
 - **Godot 4 engine reference pack** (`godot4-isometric-tilemap`, skill #21) covering `TileMapLayer`, Diamond Down 2:1 setup, and `y_sort_origin` depth sorting.
+- **Reference engine modules (`engine/`):**
+  - `engine/pathfinding.js` + unit tests — zero-dependency A* pathfinding on `(col, row)` grid coordinates with 4/8-way movement, diagonal corner-cutting guard, octile/Manhattan heuristics, node budget, and exact collinearity pruning (`simplifyPath`).
+  - `engine/camera.js` + unit tests — pan, cursor-anchored zoom (`zoomCameraAt`), bounds clamping, `worldToScreen`/`screenToWorld`, and pixel-snapped canvas transform (`getCanvasTransform`).
+  - `engine/autotile.js` + unit tests — 4-bit (16-tile) and 8-bit blob (47-tile with corner masking) bitmask helpers plus `computeBitmaskLayer` caching.
+- **Runnable Python asset pipeline scripts (`skills/*/scripts/`):**
+  - `skills/transparent-cutout-cleanup/scripts/cleanup_alpha.py` — alpha defringing, `alpha=0` RGB cleanup, optional 1px alpha erosion, and dark/light halo preview sheet generator.
+  - `skills/spritesheet-atlas-packing/scripts/pack_atlas.py` — deterministic power-of-two shelf bin-packer with padding, 1px edge extrusion, and JSON frame + anchor manifest.
+  - `skills/asset-pipeline-automation/scripts/build_assets.py` — one-command idempotent `clean -> pack -> validate` orchestrator with stale PNG pruning and loud failure on missing map sprites.
 - **Live GitHub Pages demo** (`demo/` + `.nojekyll`) playable directly in the browser.
 - **Spanish README** (`README.es-ES.md`).
 
 ### Changed
 - Registered `godot4-isometric-tilemap` in the `using-isometric-skills` routing table.
-- Tightened `scripts/validate_skills.py` to enforce trigger-first descriptions, core anatomy sections (`Overview`, `Process`, `Verification`), and router table coverage.
+- Tightened `scripts/validate_skills.py` to enforce trigger-first descriptions, core anatomy sections (`Overview`, `Process`, `Verification`), router table coverage, and CRLF line-ending normalization.
+- Updated `engine/README.md` and `SKILL.md` files for `transparent-cutout-cleanup`, `spritesheet-atlas-packing`, and `asset-pipeline-automation` with runnable CLI usage.
 - Clarified 21 total skills vs. 20 core pipeline skills across `README.md`, `README.es-ES.md`, `docs/build-a-game.md`, and `assets/pipeline.svg`.
 
 ## [1.0.0] — 2026-06-11
@@ -46,5 +57,6 @@ First public release. 🎉 A complete, agent-ready toolkit for building isometri
   social preview, FUNDING config, issue/PR templates, code of conduct,
   contributing guide, and MIT license.
 
-[Unreleased]: https://github.com/0xheycat/isometric-game-skills/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/0xheycat/isometric-game-skills/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/0xheycat/isometric-game-skills/releases/tag/v1.1.0
 [1.0.0]: https://github.com/0xheycat/isometric-game-skills/releases/tag/v1.0.0
