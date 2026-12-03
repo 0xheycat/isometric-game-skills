@@ -22,12 +22,13 @@ Manual asset handling does not scale past a few sprites. This skill builds a one
 2. Script step 1: background cleanup (see `transparent-cutout-cleanup`).
 3. Script step 2: atlas packing + JSON (see `spritesheet-atlas-packing`).
 4. Script step 3: validate every referenced sprite exists in the atlas.
-5. Make it one command (`npm run assets`) and idempotent.
+5. Make it one command (`npm run assets` or the bundled Python CLI) and idempotent.
 6. Fail loudly if a sprite is missing or an anchor is undefined.
 7. Run it in CI so broken assets never ship.
 
 ```bash
-npm run assets   # clean -> pack -> emit json -> validate
+python3 skills/asset-pipeline-automation/scripts/build_assets.py \
+  --raw raw/ --out dist/ --map examples/sample-map.json
 ```
 
 ## Rationalizations (Stop Lying to Yourself)
