@@ -85,11 +85,12 @@ def process_path(
     preview_items: list[tuple[str, Image.Image]] = []
 
     if input_path.is_file():
-        output_path.parent.mkdir(parents=True, exist_ok=True)
+        out_file = (output_path / input_path.name) if output_path.is_dir() else output_path
+        out_file.parent.mkdir(parents=True, exist_ok=True)
         with Image.open(input_path) as im:
             cleaned = clean_image(im, erode=erode, alpha_cutoff=alpha_cutoff)
-            cleaned.save(output_path, format="PNG")
-            written.append(output_path)
+            cleaned.save(out_file, format="PNG")
+            written.append(out_file)
             preview_items.append((input_path.stem, cleaned))
     elif input_path.is_dir():
         output_path.mkdir(parents=True, exist_ok=True)
