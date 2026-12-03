@@ -81,17 +81,26 @@ def pack_atlas(
     """Pack all PNG sprites in input_dir into <atlas_name>.png + <atlas_name>.json."""
     if padding < 1:
         raise ValueError("padding must be >= 1 to prevent texture bleeding")
+    if not input_dir.is_dir():
+        raise FileNotFoundError(f"Input directory does not exist: {input_dir}")
+
     pngs = sorted(p for p in input_dir.iterdir() if p.is_file() and p.suffix.lower() == ".png")
     if not pngs:
         raise FileNotFoundError(f"No PNG sprites found in {input_dir}")
 
     anchor_overrides: dict[str, dict[str, int]] = {}
-    if anchors_path and anchors_path.exists():
+    if anchors_path is not None:
+        if not anchors_path.is_file():
+            raise FileNotFoundError(f"Anchors file not found: {anchors_path}")
         with open(anchors_path, encoding="utf-8") as f:
             anchor_overrides = json.load(f)
 
     loaded: list[tuple[str, Image.Image]] = []
+    seen_names: set[str] = set()
     for p in pngs:
+        if p.stem in seen_names:
+            raise ValueError(f"Duplicate sprite stem '{p.stem}' in {input_dir}")
+        seen_names.add(p.stem)
         with Image.open(p) as im:
             loaded.append((p.stem, im.convert("RGBA")))
 
